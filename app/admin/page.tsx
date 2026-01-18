@@ -37,7 +37,8 @@ export default function AdminPage() {
 
   const handleCreatePatient = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     
     try {
       const response = await fetch('/api/patients', {
@@ -55,7 +56,7 @@ export default function AdminPage() {
       if (response.ok) {
         setShowNewPatientModal(false);
         fetchPatients();
-        e.currentTarget.reset();
+        form.reset();
       } else {
         const data = await response.json();
         alert(data.error || 'Failed to create patient');
